@@ -183,6 +183,29 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
 .legal{border-top:1px solid #2c2823;padding-top:20px;display:flex;justify-content:space-between;font-size:11px;color:#a79f93;gap:16px;flex-wrap:wrap}
 @media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/3}}
 
+
+/* upcoming workshops */
+#upcoming{padding-top:84px;padding-bottom:84px;scroll-margin-top:90px}
+.tix{display:grid;gap:18px}
+.tk{position:relative;display:grid;grid-template-columns:132px 1fr auto;align-items:stretch;background:#fff;border:1px solid var(--ink);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tk:hover{transform:translateX(8px);box-shadow:-8px 8px 0 var(--sand)}
+.tk::before,.tk::after{content:"";position:absolute;left:123px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);z-index:2}
+.tk::before{top:-10px}.tk::after{bottom:-10px}
+.tk .dt{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 10px;border-right:2px dashed var(--ink);background:var(--sand2);transition:background .3s,color .3s;text-align:center}
+.tk:hover .dt{background:var(--blue);color:#fff}
+.tk .dt span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.tk .dt b{font-size:54px;font-weight:500;letter-spacing:-.06em;line-height:.95;margin:2px 0}
+.tk .mi{padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.tk .mono{color:var(--blue)}
+.tk h3{font-size:26px;font-weight:500;letter-spacing:-.035em;line-height:1.1}
+.tk p{color:var(--mute);font-size:13px;max-width:34em}
+.tk .cost{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:12px;padding:24px 28px;border-left:1px solid var(--line)}
+.tk .pr{font-size:32px;font-weight:500;letter-spacing:-.04em;line-height:1}
+.tk .pr small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:400;text-align:right;margin-bottom:4px}
+.tk .bk{background:var(--ink);color:#fff;padding:12px 18px;font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s}
+.tk .bk:hover{background:var(--blue)}.tk .bk.done{background:#1f7a3f}
+@media(max-width:760px){.tk{grid-template-columns:92px 1fr}.tk::before,.tk::after{left:83px}.tk .dt b{font-size:38px}.tk .cost{grid-column:1/3;flex-direction:row;align-items:center;justify-content:space-between;border-left:0;border-top:1px dashed var(--ink);padding:16px 20px}.tk .pr small{text-align:left}.tk .mi{padding:18px 18px}.tk h3{font-size:21px}}
+
 /* search + cart */
 .scrim{position:fixed;inset:0;background:rgba(22,21,19,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}.scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:90;transform:translateX(104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -253,6 +276,11 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
     <div class="row"><a class="btn" href="#shop">Shop new arrivals</a><a class="ul" href="#shop">Junk Journaling Kit, $34</a></div>
   </div>
 </div>
+
+<section id="upcoming" class="pad" style="border-bottom:1px solid var(--line)">
+  <div class="head"><h2>Upcoming workshops</h2><div style="display:flex;gap:30px;align-items:flex-end;flex-wrap:wrap"><p>Pick a date, book your seat and it goes straight in your bag.</p><a class="ul" href="#notify">Get notified of new dates</a></div></div>
+  <div class="tix" id="tix"></div>
+</section>
 
 <section id="categories" class="pad" style="padding-top:48px;padding-bottom:48px">
   <div class="cats">
@@ -395,6 +423,22 @@ $('#mos').innerHTML=mosIds.map((id,i)=>{const x=find(id);return i===0?pc(x,'New'
 const inside=[['stickers','Sticker sheet','Hand-drawn'],['scraps','Paper scraps','Mixed'],['snacks','Mini trinket snacks','Tiny treats'],['box','Mini trinket box','Sometimes'],['kit','Journaling bits','Tape & tags'],['snail','A handwritten note','Always']];
 $('#ngrid').innerHTML=inside.map(([a,n,t])=>`<div class="rv"><div class="tile" style="background:var(--sand)"><span class="badge">${t}</span>${ART[a]}</div><div class="cap"><div>${n}</div></div></div>`).join('');
 
+
+/* ---- Upcoming workshops: EDIT DATES, PRICES AND DETAILS HERE ---- */
+const WS=[
+ {id:'ws1',date:'2027-01-16',n:'Junk Journaling 101',tag:'Beginner friendly',d:'Fold, layer, glue and tuck. Leave with a first spread and a head full of ideas.',p:45,art:'kit',bg:'#EBD9DE'},
+ {id:'ws2',date:'2027-01-30',n:'Fill a Trinket Case',tag:'Hands on',d:'Make tiny treasures and arrange them in a mini case that fits in your pocket.',p:40,art:'case',bg:'#F2E6C8'},
+ {id:'ws3',date:'2027-02-13',n:'Pen Pal Party',tag:'Club members',d:'Decorate envelopes, write to a friend and post it before you leave.',p:35,art:'snail',bg:'#D9E4F0'},
+ {id:'ws4',date:'2027-02-27',n:'Junk Journaling 101',tag:'Beginner friendly',d:'Our most popular session, back by request. Fold, layer, glue and tuck.',p:45,art:'kit',bg:'#EBD9DE'}
+];
+WS.forEach(w=>{const dt=new Date(w.date+'T12:00:00');w.dt=dt;
+  w.n2='Workshop: '+w.n+' ('+dt.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+')';
+  P.push({id:w.id,n:w.n2,p:w.p,art:w.art,bg:w.bg,hide:1})});
+$('#tix').innerHTML=WS.map(w=>{const d=w.dt,f=o=>d.toLocaleDateString('en-AU',o);
+  return `<article class="tk rv"><div class="dt"><span>${f({weekday:'short'})}</span><b>${d.getDate()}</b><span>${f({month:'short'})}</span></div>
+  <div class="mi"><span class="mono">${w.tag}</span><h3>${w.n}</h3><p>${w.d}</p></div>
+  <div class="cost"><div class="pr"><small>Per person</small>${money(w.p)}</div><button class="bk" data-id="${w.id}">Book a spot</button></div></article>`}).join('');
+
 /* cart */
 let cart=JSON.parse(localStorage.getItem('tp-cart')||'{}');
 const save=()=>localStorage.setItem('tp-cart',JSON.stringify(cart));
@@ -409,6 +453,8 @@ function add(id){cart[id]=(cart[id]||0)+1;save();render();toast('Added to your b
 document.addEventListener('click',e=>{
   const a=e.target.closest('.add');
   if(a){add(a.dataset.id);a.classList.add('done');a.textContent='Added ✓';setTimeout(()=>{a.classList.remove('done');a.textContent='Add to bag'},1400)}
+  const k=e.target.closest('.bk');
+  if(k){add(k.dataset.id);k.classList.add('done');k.textContent='In your bag ✓';setTimeout(()=>{k.classList.remove('done');k.textContent='Book a spot'},1600)}
   const q=e.target.closest('.qty button');
   if(q){const id=q.dataset.id;cart[id]+=+q.dataset.d;if(cart[id]<=0)delete cart[id];save();render()}
 });
