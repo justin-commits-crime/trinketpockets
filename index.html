@@ -266,6 +266,27 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
 @media(max-width:900px){.tix{grid-template-columns:1fr}}
 @media(max-width:760px){.tk{grid-template-columns:54px 1fr auto}.tk::before,.tk::after{left:45px}.tk .dt{flex-direction:column;gap:0}.tk .mi{padding:6px 10px}.tk .cost{flex-direction:row;align-items:center;gap:8px;padding:5px 8px}}
 
+/* upcoming workshops: overlay box on the right of the hero */
+.hero #upcoming{position:absolute;right:40px;bottom:40px;width:430px;background:var(--bg);padding:20px 20px 22px;border:0;margin:0;z-index:3;animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.hero #upcoming h2{font-size:20px;margin-bottom:12px}
+.hero .tix{grid-template-columns:1fr;gap:8px}
+.hero .tk{grid-template-columns:56px 1fr auto}
+.hero .tk::before,.hero .tk::after{left:47px}
+.hero .tk .cost{padding:5px 8px 5px 10px;gap:10px}
+.hero .i1{width:19%;right:34%;top:6%;--r:-3deg}
+.hero .i2{width:15%;right:37%;top:44%}
+.hero .i3{width:12%;right:49%;top:12%;--r:5deg}
+.hero .i4{width:9%;right:27%;top:30%}
+.hero .i5{width:10%;right:12%;top:9%}
+.hero .i6{width:11%;right:45%;bottom:8%}
+@media(max-width:1100px){.hero #upcoming{width:380px}}
+@media(max-width:900px){
+  .hero{flex-direction:column;align-items:stretch;justify-content:flex-end;gap:16px;padding-top:40px}
+  .hero #upcoming{position:relative;right:auto;bottom:auto;width:auto;margin:0 20px 20px}
+  .hero .hcard{margin:0 20px}
+  .hero .scene{display:none}
+}
+
 /* search + cart */
 .scrim{position:fixed;inset:0;background:rgba(22,21,19,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}.scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:90;transform:translateX(104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -335,12 +356,11 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
     <p>Junk journaling kits, mini trinket cases, sticker sheets and paper scraps, made by hand and posted to you.</p>
     <div class="row"><a class="btn" href="#shop">Shop new arrivals</a><a class="ul" href="#shop">Junk Journaling Kit, $34</a></div>
   </div>
+  <aside class="wbox" id="upcoming" aria-label="Upcoming workshops">
+    <h2>Upcoming workshops</h2>
+    <div class="tix" id="tix"></div>
+  </aside>
 </div>
-
-<section id="upcoming" class="pad" style="border-bottom:1px solid var(--line)">
-  <div class="head"><h2>Upcoming workshops</h2><div style="display:flex;gap:30px;align-items:flex-end;flex-wrap:wrap"><p>Pick a date, book your seat and it goes straight in your bag.</p><a class="ul" href="#notify">Get notified of new dates</a></div></div>
-  <div class="tix" id="tix"></div>
-</section>
 
 
 <section id="shop" class="pad" style="border-top:1px solid var(--line)">
