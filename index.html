@@ -168,6 +168,21 @@ a:hover>.tile svg,.pc:hover .tile svg{transform:scale(1.07) rotate(-2.5deg)}
 .notify button.btn{padding:11px 16px;font-size:13px}
 @media(max-width:900px){.wgrid{grid-template-columns:1fr}}
 
+/* workshops (half-height) */
+#workshops{padding-top:22px;padding-bottom:22px}
+#workshops .head{margin-bottom:12px;gap:16px;flex-wrap:nowrap}
+#workshops h2{font-size:22px}
+#workshops .head form{display:flex}
+#workshops .head input{border:1px solid var(--ink);border-right:0;padding:8px 12px;min-width:240px;font:inherit;font-size:13px;background:#fff;border-radius:0}
+#workshops .head .btn{padding:9px 14px;font-size:13px;border:1px solid var(--ink)}
+.wgrid{gap:10px}
+.wk{padding:6px;column-gap:12px;grid-template-columns:48px 1fr}
+.wgrid .tile{width:48px}
+.wk p{display:none}
+.wk .mono{margin:0}
+.wk h3{font-size:15px;margin:0}
+@media(max-width:640px){#workshops .head{flex-wrap:wrap}#workshops .head input{min-width:0;flex:1}#workshops .head form{width:100%}}
+
 /* art (makers) */
 .art{background:var(--dark);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .art .l{border-left:1px solid #fff;padding-left:26px}
@@ -353,15 +368,11 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
 </div>
 
 <section id="workshops" class="pad">
-  <div class="head"><h2>Workshops</h2><div style="display:flex;gap:30px;align-items:flex-end;flex-wrap:wrap"><p>Small, cosy sessions hosted by the maker. Bring your scraps.</p><a class="ul" href="#notify">Get notified</a></div></div>
+  <div class="head" id="notify"><h2>Workshops</h2><form id="wsForm"><label for="em" style="position:absolute;left:-999px">Email address</label><input id="em" type="email" required placeholder="Get notified of new dates"><button class="btn" type="submit">Notify me</button></form></div>
   <div class="wgrid">
     <a class="wk rv" href="#notify"><div class="tile" style="background:#EBD9DE" data-art="kit"></div><span class="mono">Beginner friendly <i>· Workshop</i></span><h3>Junk Journaling 101.</h3><p>Fold, layer, glue and tuck. Leave with a first spread and a head full of ideas.</p></a>
     <a class="wk rv" href="#notify"><div class="tile" style="background:#D9E4F0" data-art="snail"></div><span class="mono">Club members <i>· Workshop</i></span><h3>Pen Pal Party.</h3><p>Decorate envelopes, write to a friend and post it before you leave.</p></a>
     <a class="wk rv" href="#notify"><div class="tile" style="background:#F2E6C8" data-art="case"></div><span class="mono">Hands on <i>· Workshop</i></span><h3>Fill a Trinket Case.</h3><p>Make tiny treasures and arrange them in a mini case that fits in your pocket.</p></a>
-  </div>
-  <div class="notify" id="notify">
-    <p>Be first to hear about the next session.</p>
-    <form id="wsForm"><label for="em" style="position:absolute;left:-999px">Email address</label><input id="em" type="email" required placeholder="Email address"><button class="btn" type="submit">Notify me</button></form>
   </div>
 </section>
 
