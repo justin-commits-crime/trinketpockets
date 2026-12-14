@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trinket Pockets — junk journaling, tiny treasures &amp; snail mail</title>
 <meta name="description" content="Junk journaling kits, mini trinket cases and boxes, sticker sheets, paper scraps, Snail Mail Club, workshops, art prints and original artwork.">
+<link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -41,6 +42,10 @@ nav li:hover .drop,nav li:focus-within .drop{opacity:1;visibility:visible;transf
 .tools{display:flex;justify-content:flex-end;align-items:center;gap:24px;font-size:14px}
 .tools button:hover{opacity:.6}
 .tools svg{width:17px;height:17px}
+.logo{display:block;justify-self:center}
+.logo img{height:60px;width:auto;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover img{transform:rotate(-3deg) scale(1.05)}
+.flogo{height:64px;width:auto;margin-bottom:14px}
 .menu-btn{display:none}
 @media(max-width:900px){nav{display:none}.menu-btn{display:block;justify-self:start;font-size:14px}.bar{grid-template-columns:1fr auto 1fr}}
 .mnav{display:none;border-top:1px solid var(--line);padding:14px 20px 20px}
@@ -224,7 +229,7 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
         <div class="drop"><a href="#workshops">Junk Journaling 101</a><a href="#workshops">Pen Pal Party</a><a href="#workshops">Fill a Trinket Case</a></div></li>
       <li><a href="#about">About</a></li>
     </ul></nav>
-    <a class="wm" href="#top" aria-label="Trinket Pockets home">trinket pockets<i></i></a>
+    <a class="logo" href="#top" aria-label="Trinket Pockets home"><img src="logo.webp" alt="Trinket Pockets" width="720" height="308"></a>
     <div class="tools">
       <button id="openSearch" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg></button>
       <button id="openCart" aria-label="Open bag">Bag ( <span id="count">0</span> )</button>
@@ -332,7 +337,7 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
 
 <footer class="pad">
   <div class="ft">
-    <div><div class="wm">trinket pockets<i></i></div><p>Journaling kits, tiny treasures and snail mail for people who keep everything.</p></div>
+    <div><img class="flogo" src="logo.webp" alt="Trinket Pockets" width="720" height="308"><p>Journaling kits, tiny treasures and snail mail for people who keep everything.</p></div>
     <div><h4>Shop</h4><ul><li><a href="#shop">All pieces</a></li><li><a href="#categories">Categories</a></li><li><a href="#art">Art</a></li></ul></div>
     <div><h4>Club</h4><ul><li><a href="#club">Snail Mail Club</a></li><li><a href="#workshops">Workshops</a></li></ul></div>
     <div><h4>About</h4><ul><li><a href="#about">The maker</a></li><li><a href="#notify">Get notified</a></li></ul></div>
