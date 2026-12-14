@@ -148,6 +148,26 @@ a:hover>.tile svg,.pc:hover .tile svg{transform:scale(1.07) rotate(-2.5deg)}
 .notify input{font:inherit;border:1px solid var(--ink);padding:15px 16px;min-width:260px;background:#fff;border-right:0;border-radius:0}
 .notify button.btn{border:1px solid var(--ink)}
 
+/* workshops (compact) */
+#workshops{padding-top:44px;padding-bottom:44px}
+#workshops .head{margin-bottom:18px;align-items:center}
+#workshops h2{font-size:26px;letter-spacing:-.035em}
+#workshops .head p{display:none}
+.wgrid{gap:12px}
+.wk{display:grid;grid-template-columns:76px 1fr;column-gap:14px;align-content:center;align-items:center;border:1px solid var(--line);padding:10px;transition:border-color .2s,transform .3s}
+.wk:hover{border-color:var(--ink);transform:translateY(-2px)}
+.wgrid .tile{aspect-ratio:1/1;width:76px;grid-row:1/4}
+.wk .mono i{display:none}
+.wgrid .tile svg{width:68%}
+.wk .mono{margin:0 0 2px;font-size:10px}
+.wk h3{font-size:16px;margin-bottom:2px}
+.wk p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.notify{margin-top:18px;padding-top:16px}
+.notify p{font-size:14px}
+.notify input{padding:10px 14px;min-width:220px;font-size:13px}
+.notify button.btn{padding:11px 16px;font-size:13px}
+@media(max-width:900px){.wgrid{grid-template-columns:1fr}}
+
 /* art (makers) */
 .art{background:var(--dark);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .art .l{border-left:1px solid #fff;padding-left:26px}
