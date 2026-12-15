@@ -391,9 +391,9 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
 <section id="workshops" class="pad">
   <div class="head" id="notify"><h2>Workshops</h2><form id="wsForm"><label for="em" style="position:absolute;left:-999px">Email address</label><input id="em" type="email" required placeholder="Get notified of new dates"><button class="btn" type="submit">Notify me</button></form></div>
   <div class="wgrid">
-    <a class="wk rv" href="#notify"><div class="tile" style="background:#EBD9DE" data-art="kit"></div><span class="mono">Beginner friendly <i>· Workshop</i></span><h3>Junk Journaling 101.</h3><p>Fold, layer, glue and tuck. Leave with a first spread and a head full of ideas.</p></a>
-    <a class="wk rv" href="#notify"><div class="tile" style="background:#D9E4F0" data-art="snail"></div><span class="mono">Club members <i>· Workshop</i></span><h3>Pen Pal Party.</h3><p>Decorate envelopes, write to a friend and post it before you leave.</p></a>
-    <a class="wk rv" href="#notify"><div class="tile" style="background:#F2E6C8" data-art="case"></div><span class="mono">Hands on <i>· Workshop</i></span><h3>Fill a Trinket Case.</h3><p>Make tiny treasures and arrange them in a mini case that fits in your pocket.</p></a>
+    <a class="wk rv" href="#upcoming" data-ws="ws1"><div class="tile" style="background:#EBD9DE" data-art="kit"></div><span class="mono">Beginner friendly <i>· Workshop</i></span><h3>Junk Journaling 101.</h3><p>Fold, layer, glue and tuck. Leave with a first spread and a head full of ideas.</p></a>
+    <a class="wk rv" href="#upcoming" data-ws="ws3"><div class="tile" style="background:#D9E4F0" data-art="snail"></div><span class="mono">Club members <i>· Workshop</i></span><h3>Pen Pal Party.</h3><p>Decorate envelopes, write to a friend and post it before you leave.</p></a>
+    <a class="wk rv" href="#upcoming" data-ws="ws2"><div class="tile" style="background:#F2E6C8" data-art="case"></div><span class="mono">Hands on <i>· Workshop</i></span><h3>Fill a Trinket Case.</h3><p>Make tiny treasures and arrange them in a mini case that fits in your pocket.</p></a>
   </div>
 </section>
 
@@ -495,6 +495,10 @@ $('#tix').innerHTML=WS.map(w=>{const d=w.dt,f=o=>d.toLocaleDateString('en-AU',o)
   return `<article class="tk rv"><div class="dt"><span>${f({weekday:'short'})}</span><b>${d.getDate()}</b><span>${f({month:'short'})}</span></div>
   <div class="mi"><span class="mono">${w.tag}</span><h3>${w.n}</h3><p>${w.d}</p></div>
   <div class="cost"><div class="pr"><small>Per person</small>${money(w.p)}</div><button class="bk" data-id="${w.id}">Book a spot</button></div></article>`}).join('');
+
+/* lower Workshops cards: show date + price from the same WS list */
+document.querySelectorAll('.wk[data-ws]').forEach(a=>{const w=WS.find(x=>x.id===a.dataset.ws);if(!w)return;
+  a.querySelector('.mono').textContent=w.dt.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}).replace(',','')+' · '+money(w.p)});
 
 /* cart */
 let cart=JSON.parse(localStorage.getItem('tp-cart')||'{}');
