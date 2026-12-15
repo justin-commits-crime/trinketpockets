@@ -58,14 +58,14 @@ header.scrolled .logo:hover img{transform:translateX(-50%) scale(1.05)}
 .mnav.on{display:grid;gap:4px}.mnav a{padding:10px 0;font-size:16px;border-bottom:1px solid var(--line)}
 
 /* hero */
-.hero{position:relative;background:#fbfcfe;min-height:680px;overflow:hidden;display:grid;grid-template-columns:6fr 4fr;align-items:end}
+.hero{position:relative;background:#fbfcfe;min-height:780px;overflow:hidden;display:grid;grid-template-columns:6fr 4fr;align-items:end}
 .hero::before{content:'';grid-row:1;align-self:stretch;background-repeat:no-repeat;background-size:cover}
-.hero::before{grid-column:1/3;background-color:#fbfcfe;background-image:url(hero-right.webp),linear-gradient(rgba(10,59,255,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(10,59,255,.34) 1px,transparent 1px),linear-gradient(rgba(10,59,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(10,59,255,.16) 1px,transparent 1px);background-size:auto 340px,120px 120px,120px 120px,24px 24px,24px 24px;background-position:90% 30px,-1px -1px,-1px -1px,-1px -1px,-1px -1px;background-repeat:no-repeat,repeat,repeat,repeat,repeat}
+.hero::before{grid-column:1/3;background-color:#fbfcfe;background-image:url(hero-right.webp),linear-gradient(rgba(10,59,255,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(10,59,255,.34) 1px,transparent 1px),linear-gradient(rgba(10,59,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(10,59,255,.16) 1px,transparent 1px);background-size:auto 400px,120px 120px,120px 120px,24px 24px,24px 24px;background-position:90% 30px,-1px -1px,-1px -1px,-1px -1px,-1px -1px;background-repeat:no-repeat,repeat,repeat,repeat,repeat}
 .hero .scene{position:absolute;inset:0;pointer-events:none}
 .hero .collage{position:absolute;right:1.5%;bottom:5%;width:min(60%,780px);height:auto;overflow:visible;filter:drop-shadow(0 16px 18px rgba(30,40,80,.22))}
 .hero .collage .fl{animation:drift 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center;--r:2deg}
 @keyframes drift{50%{transform:translateY(-12px) rotate(var(--r,2deg))}}
-.printer{position:absolute;left:3.5%;bottom:24px;height:calc(100% - 132px);aspect-ratio:1032/1362;z-index:0;pointer-events:none;background:#fff;padding:9px 9px 34px;box-shadow:0 18px 34px rgba(20,30,70,.28),0 2px 0 rgba(0,0,0,.06);transform:rotate(-2.2deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.printer{position:absolute;left:3.5%;bottom:24px;height:calc(100% - 110px);aspect-ratio:1032/1362;z-index:0;pointer-events:none;background:#fff;padding:9px 9px 34px;box-shadow:0 18px 34px rgba(20,30,70,.28),0 2px 0 rgba(0,0,0,.06);transform:rotate(-2.2deg);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .printer svg{display:block;width:100%;height:100%;overflow:hidden}
 .printer .body{animation:pshake 9.0s linear infinite}
 .printer .feed{animation:pfeed 9.0s infinite}
@@ -89,7 +89,7 @@ header.scrolled .logo:hover img{transform:translateX(-50%) scale(1.05)}
 .btn:hover{background:var(--blue)}
 .btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--sand)}
 .ul{border-bottom:1px solid var(--ink);padding-bottom:1px;font-size:14px}.ul:hover{color:var(--blue);border-color:var(--blue)}
-@media(max-width:760px){.hero{min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:300px auto;align-items:stretch}.hero::before{background-size:auto 140px,80px 80px,80px 80px,16px 16px,16px 16px;background-position:98% 24px,-1px -1px,-1px -1px,-1px -1px,-1px -1px}.printer{left:4%;top:14px;bottom:auto;height:276px;padding:5px 5px 18px}.hcard{grid-row:2;grid-column:1/3;margin:-56px 16px 20px;max-width:none;padding:28px 20px 30px}.hcard h1{font-size:36px}}
+@media(max-width:760px){.hero{min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:340px auto;align-items:stretch}.hero::before{background-size:auto 140px,80px 80px,80px 80px,16px 16px,16px 16px;background-position:98% 24px,-1px -1px,-1px -1px,-1px -1px,-1px -1px}.printer{left:4%;top:14px;bottom:auto;height:314px;padding:5px 5px 18px}.hcard{grid-row:2;grid-column:1/3;margin:-56px 16px 20px;max-width:none;padding:28px 20px 30px}.hcard h1{font-size:36px}}
 /* generic */
 section{padding-top:84px;padding-bottom:84px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
