@@ -219,53 +219,6 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
 @media(max-width:760px){.ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/3}}
 
 
-/* upcoming workshops (compact) */
-#upcoming{padding-top:36px;padding-bottom:40px;scroll-margin-top:90px}
-#upcoming .head{margin-bottom:16px;align-items:center}
-#upcoming h2{font-size:26px;letter-spacing:-.035em}
-#upcoming .head p{display:none}
-.tix{display:grid;gap:8px}
-.tk{position:relative;display:grid;grid-template-columns:78px 1fr auto;align-items:stretch;background:#fff;border:1px solid var(--ink);overflow:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.tk:hover{transform:translateX(6px)}
-.tk::before,.tk::after{content:"";position:absolute;left:69px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);z-index:2}
-.tk::before{top:-7px}.tk::after{bottom:-7px}
-.tk .dt{display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:5px;padding:12px 6px;border-right:2px dashed var(--ink);background:var(--sand2);transition:background .3s,color .3s}
-.tk:hover .dt{background:var(--blue);color:#fff}
-.tk .dt span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
-.tk .dt span:first-child{display:none}
-.tk .dt b{font-size:24px;font-weight:500;letter-spacing:-.05em;line-height:1}
-.tk .mi{padding:10px 18px;display:flex;flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap;min-width:0}
-.tk .mono{color:var(--blue);font-size:10px;width:150px;flex:none}
-.tk h3{font-size:17px;font-weight:500;letter-spacing:-.03em;line-height:1.2}
-.tk p{display:none}
-.tk .cost{display:flex;flex-direction:row;align-items:center;gap:16px;padding:8px 12px 8px 16px}
-.tk .pr{font-size:18px;font-weight:500;letter-spacing:-.03em;line-height:1}
-.tk .pr small{display:none}
-.tk .bk{background:var(--ink);color:#fff;padding:8px 14px;font-size:12px;font-weight:500;white-space:nowrap;transition:background .2s}
-.tk .bk:hover{background:var(--blue)}.tk .bk.done{background:#1f7a3f}
-@media(max-width:760px){.tk{grid-template-columns:64px 1fr auto}.tk::before,.tk::after{left:55px}.tk .dt{flex-direction:column;gap:0;padding:8px 4px}.tk .dt b{font-size:20px}.tk .mi{padding:8px 12px;gap:2px;flex-direction:column;align-items:flex-start}.tk .mono{width:auto}.tk h3{font-size:15px}.tk .cost{flex-direction:column;gap:4px;padding:8px 10px;align-items:flex-end}.tk .bk{padding:6px 10px}}
-
-/* upcoming workshops (extra compact: two across) */
-#upcoming{padding-top:20px;padding-bottom:22px}
-#upcoming .head{margin-bottom:10px}
-#upcoming h2{font-size:20px}
-.tix{grid-template-columns:1fr 1fr;gap:8px 12px}
-.tk{grid-template-columns:58px 1fr auto}
-.tk::before,.tk::after{left:49px;width:10px;height:10px}
-.tk::before{top:-6px}.tk::after{bottom:-6px}
-.tk .dt{padding:6px 4px}
-.tk .dt b{font-size:18px}
-.tk .dt span{font-size:9px}
-.tk .mi{padding:6px 12px}
-.tk .mi .mono{display:none}
-.tk h3{font-size:14px}
-.tk .cost{padding:5px 8px 5px 10px;gap:10px}
-.tk .pr{font-size:15px}
-.tk .bk{padding:6px 10px;font-size:11px}
-.tk:hover{transform:translateX(4px)}
-@media(max-width:900px){.tix{grid-template-columns:1fr}}
-@media(max-width:760px){.tk{grid-template-columns:54px 1fr auto}.tk::before,.tk::after{left:45px}.tk .dt{flex-direction:column;gap:0}.tk .mi{padding:6px 10px}.tk .cost{flex-direction:row;align-items:center;gap:8px;padding:5px 8px}}
-
 /* search + cart */
 .scrim{position:fixed;inset:0;background:rgba(22,21,19,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:80}.scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:90;transform:translateX(104%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
@@ -341,15 +294,10 @@ footer{background:var(--dark);color:#fff;padding-top:44px;padding-bottom:30px;bo
 <section id="workshops" class="pad" style="border-bottom:1px solid var(--line)">
   <div class="head" id="notify"><h2>Workshops</h2><form id="wsForm"><label for="em" style="position:absolute;left:-999px">Email address</label><input id="em" type="email" required placeholder="Get notified of new dates"><button class="btn" type="submit">Notify me</button></form></div>
   <div class="wgrid">
-    <a class="wk rv" href="#upcoming" data-ws="ws1"><div class="tile" style="background:#EBD9DE" data-art="kit"></div><span class="mono">Beginner friendly <i>· Workshop</i></span><h3>Junk Journaling 101.</h3><p>Fold, layer, glue and tuck. Leave with a first spread and a head full of ideas.</p></a>
-    <a class="wk rv" href="#upcoming" data-ws="ws3"><div class="tile" style="background:#D9E4F0" data-art="snail"></div><span class="mono">Club members <i>· Workshop</i></span><h3>Pen Pal Party.</h3><p>Decorate envelopes, write to a friend and post it before you leave.</p></a>
-    <a class="wk rv" href="#upcoming" data-ws="ws2"><div class="tile" style="background:#F2E6C8" data-art="case"></div><span class="mono">Hands on <i>· Workshop</i></span><h3>Fill a Trinket Case.</h3><p>Make tiny treasures and arrange them in a mini case that fits in your pocket.</p></a>
+    <a class="wk rv" href="#notify" data-ws="ws1"><div class="tile" style="background:#EBD9DE" data-art="kit"></div><span class="mono">Beginner friendly <i>· Workshop</i></span><h3>Junk Journaling 101.</h3><p>Fold, layer, glue and tuck. Leave with a first spread and a head full of ideas.</p></a>
+    <a class="wk rv" href="#notify" data-ws="ws3"><div class="tile" style="background:#D9E4F0" data-art="snail"></div><span class="mono">Club members <i>· Workshop</i></span><h3>Pen Pal Party.</h3><p>Decorate envelopes, write to a friend and post it before you leave.</p></a>
+    <a class="wk rv" href="#notify" data-ws="ws2"><div class="tile" style="background:#F2E6C8" data-art="case"></div><span class="mono">Hands on <i>· Workshop</i></span><h3>Fill a Trinket Case.</h3><p>Make tiny treasures and arrange them in a mini case that fits in your pocket.</p></a>
   </div>
-</section>
-
-<section id="upcoming" class="pad" style="border-bottom:1px solid var(--line)">
-  <div class="head"><h2>Upcoming workshops</h2><div style="display:flex;gap:30px;align-items:flex-end;flex-wrap:wrap"><p>Pick a date, book your seat and it goes straight in your bag.</p><a class="ul" href="#notify">Get notified of new dates</a></div></div>
-  <div class="tix" id="tix"></div>
 </section>
 
 <section id="shop" class="pad" style="border-top:1px solid var(--line)">
@@ -492,7 +440,7 @@ const WS=[
 WS.forEach(w=>{const dt=new Date(w.date+'T12:00:00');w.dt=dt;
   w.n2='Workshop: '+w.n+' ('+dt.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+')';
   P.push({id:w.id,n:w.n2,p:w.p,art:w.art,bg:w.bg,hide:1})});
-$('#tix').innerHTML=WS.map(w=>{const d=w.dt,f=o=>d.toLocaleDateString('en-AU',o);
+if($('#tix'))$('#tix').innerHTML=WS.map(w=>{const d=w.dt,f=o=>d.toLocaleDateString('en-AU',o);
   return `<article class="tk rv"><div class="dt"><span>${f({weekday:'short'})}</span><b>${d.getDate()}</b><span>${f({month:'short'})}</span></div>
   <div class="mi"><span class="mono">${w.tag}</span><h3>${w.n}</h3><p>${w.d}</p></div>
   <div class="cost"><div class="pr"><small>Per person</small>${money(w.p)}</div><button class="bk" data-id="${w.id}">Book a spot</button></div></article>`}).join('');
