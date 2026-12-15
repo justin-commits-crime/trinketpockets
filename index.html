@@ -33,9 +33,9 @@ nav li{position:relative}
 nav li>a,nav li>button{display:inline-flex;align-items:center;gap:5px;font-size:14px;padding:30px 0}
 nav li>a:hover,nav li>button:hover{opacity:.6}
 .chev{width:9px;height:9px}
-.drop{position:absolute;left:-20px;top:76px;min-width:230px;background:var(--bg);border:1px solid var(--line);padding:10px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 18px 40px rgba(22,21,19,.08)}
+.drop{position:absolute;left:-20px;top:76px;min-width:300px;background:var(--bg);border:1px solid var(--line);padding:10px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 18px 40px rgba(22,21,19,.08)}
 nav li:hover .drop,nav li:focus-within .drop{opacity:1;visibility:visible;transform:none}
-.drop a{display:flex;justify-content:space-between;padding:9px 12px;font-size:14px}
+.drop a{display:flex;justify-content:space-between;gap:20px;white-space:nowrap;padding:9px 12px;font-size:14px}
 .drop a:hover{background:var(--sand2)}.drop a span{color:var(--mute);font-size:12px;font-family:var(--mono)}
 .wm{font-size:34px;font-weight:600;letter-spacing:-.055em;line-height:1;display:flex;align-items:flex-end;gap:2px}
 .wm i{width:9px;height:9px;background:var(--blue);display:block;margin-bottom:5px}
@@ -278,7 +278,7 @@ footer{background:#ffd93d;color:var(--ink);padding-top:44px;padding-bottom:30px}
       <li><button aria-haspopup="true">Club <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5l3 3 3-3"/></svg></button>
         <div class="drop"><a href="#club">One-off parcel <span>$22</span></a><a href="#club">Monthly <span>$19/mo</span></a></div></li>
       <li><button aria-haspopup="true">Workshops <svg class="chev" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5l3 3 3-3"/></svg></button>
-        <div class="drop"><a href="#workshops">Junk Journaling 101</a><a href="#workshops">Pen Pal Party</a><a href="#workshops">Fill a Trinket Case</a></div></li>
+        <div class="drop"><a href="#workshops">Junk Journaling for Kids <span>13 Jan</span></a><a href="#workshops">Junk Journaling for Teens <span>13 Jan</span></a><a href="#workshops">Junk Journaling for Adults <span>31 Jan</span></a></div></li>
       <li><a href="#about">About</a></li>
     </ul></nav>
     <a class="logo" href="#top" aria-label="Trinket Pockets home"><img src="logo.webp" alt="Trinket Pockets" width="720" height="308"></a>
@@ -307,9 +307,9 @@ footer{background:#ffd93d;color:var(--ink);padding-top:44px;padding-bottom:30px}
 <section id="workshops" class="pad" style="border-bottom:1px solid var(--line)">
   <div class="head" id="notify"><h2>Workshops</h2><form id="wsForm"><label for="em" style="position:absolute;left:-999px">Email address</label><input id="em" type="email" required placeholder="Get notified of new dates"><button class="btn" type="submit">Notify me</button></form></div>
   <div class="wgrid">
-    <a class="wk rv" href="#notify" data-ws="ws1"><div class="tile" style="background:#EBD9DE" data-art="kit"></div><span class="mono">Beginner friendly <i>· Workshop</i></span><h3>Junk Journaling 101.</h3><p>Fold, layer, glue and tuck. Leave with a first spread and a head full of ideas.</p></a>
-    <a class="wk rv" href="#notify" data-ws="ws3"><div class="tile" style="background:#D9E4F0" data-art="snail"></div><span class="mono">Club members <i>· Workshop</i></span><h3>Pen Pal Party.</h3><p>Decorate envelopes, write to a friend and post it before you leave.</p></a>
-    <a class="wk rv" href="#notify" data-ws="ws2"><div class="tile" style="background:#F2E6C8" data-art="case"></div><span class="mono">Hands on <i>· Workshop</i></span><h3>Fill a Trinket Case.</h3><p>Make tiny treasures and arrange them in a mini case that fits in your pocket.</p></a>
+    <a class="wk rv" href="#notify" data-ws="ws1"><div class="tile" style="background:#EBD9DE" data-art="kit"></div><span class="mono"></span><h3>Junk Journaling for Kids.</h3></a>
+    <a class="wk rv" href="#notify" data-ws="ws2"><div class="tile" style="background:#D9E4F0" data-art="kit"></div><span class="mono"></span><h3>Junk Journaling for Teens.</h3></a>
+    <a class="wk rv" href="#notify" data-ws="ws3"><div class="tile" style="background:#F2E6C8" data-art="kit"></div><span class="mono"></span><h3>Junk Journaling for Adults.</h3></a>
   </div>
 </section>
 
@@ -450,24 +450,15 @@ const inside=[['stickers','Sticker sheet','Hand-drawn'],['scraps','Paper scraps'
 $('#ngrid').innerHTML=inside.map(([a,n,t])=>`<div class="rv"><div class="tile" style="background:var(--sand)"><span class="badge">${t}</span>${ART[a]}</div><div class="cap"><div>${n}</div></div></div>`).join('');
 
 
-/* ---- Upcoming workshops: EDIT DATES, PRICES AND DETAILS HERE ---- */
+/* ---- WORKSHOPS: edit dates, times and prices here. price:null shows "Price TBC" ---- */
 const WS=[
- {id:'ws1',date:'2027-01-16',n:'Junk Journaling 101',tag:'Beginner friendly',d:'Fold, layer, glue and tuck. Leave with a first spread and a head full of ideas.',p:45,art:'kit',bg:'#EBD9DE'},
- {id:'ws2',date:'2027-01-30',n:'Fill a Trinket Case',tag:'Hands on',d:'Make tiny treasures and arrange them in a mini case that fits in your pocket.',p:40,art:'case',bg:'#F2E6C8'},
- {id:'ws3',date:'2027-02-13',n:'Pen Pal Party',tag:'Club members',d:'Decorate envelopes, write to a friend and post it before you leave.',p:35,art:'snail',bg:'#D9E4F0'},
- {id:'ws4',date:'2027-02-27',n:'Junk Journaling 101',tag:'Beginner friendly',d:'Our most popular session, back by request. Fold, layer, glue and tuck.',p:45,art:'kit',bg:'#EBD9DE'}
+ {id:'ws1',date:'2027-01-13',time:'10–12pm',n:'Junk Journaling for Kids',price:null},
+ {id:'ws2',date:'2027-01-13',time:'2–4pm',n:'Junk Journaling for Teens',price:null},
+ {id:'ws3',date:'2027-01-31',time:'2–4pm',n:'Junk Journaling for Adults',price:null}
 ];
-WS.forEach(w=>{const dt=new Date(w.date+'T12:00:00');w.dt=dt;
-  w.n2='Workshop: '+w.n+' ('+dt.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'})+')';
-  P.push({id:w.id,n:w.n2,p:w.p,art:w.art,bg:w.bg,hide:1})});
-if($('#tix'))$('#tix').innerHTML=WS.map(w=>{const d=w.dt,f=o=>d.toLocaleDateString('en-AU',o);
-  return `<article class="tk rv"><div class="dt"><span>${f({weekday:'short'})}</span><b>${d.getDate()}</b><span>${f({month:'short'})}</span></div>
-  <div class="mi"><span class="mono">${w.tag}</span><h3>${w.n}</h3><p>${w.d}</p></div>
-  <div class="cost"><div class="pr"><small>Per person</small>${money(w.p)}</div><button class="bk" data-id="${w.id}">Book a spot</button></div></article>`}).join('');
-
-/* lower Workshops cards: show date + price from the same WS list */
+WS.forEach(w=>{w.dt=new Date(w.date+'T12:00:00')});
 document.querySelectorAll('.wk[data-ws]').forEach(a=>{const w=WS.find(x=>x.id===a.dataset.ws);if(!w)return;
-  a.querySelector('.mono').textContent=w.dt.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}).replace(',','')+' · '+money(w.p)});
+  a.querySelector('.mono').textContent=w.dt.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'}).replace(',','')+' · '+w.time+' · '+(w.price==null?'Price TBC':money(w.price))});
 
 /* cart */
 let cart=JSON.parse(localStorage.getItem('tp-cart')||'{}');
