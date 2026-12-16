@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FAF9F7;--sand:#E5DDD2;--sand2:#F1EEE9;--ink:#161513;--mute:#6B655D;--line:#E3DED6;--blue:#0A3BFF;--dark:#161513;
   --sans:'Geist',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,monospace}
@@ -81,16 +81,24 @@ header.scrolled .logo:hover img{transform:translateX(-50%) scale(1.05)}
 @keyframes psp{0%,47%{opacity:0;transform:scale(.2) rotate(0)}52%{opacity:1;transform:scale(1.2) rotate(40deg)}62%,100%{opacity:0;transform:scale(.4) rotate(90deg)}}
 @keyframes pr0{0%,12%{opacity:0;transform:scale(.3)}15.5%{opacity:1;transform:scale(1.18)}19%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}@keyframes pr1{0%,20%{opacity:0;transform:scale(.3)}23.5%{opacity:1;transform:scale(1.18)}27%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}@keyframes pr2{0%,28%{opacity:0;transform:scale(.3)}31.5%{opacity:1;transform:scale(1.18)}35%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}@keyframes pr3{0%,36%{opacity:0;transform:scale(.3)}39.5%{opacity:1;transform:scale(1.18)}43%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.printer *{animation:none!important}.printer .st{opacity:1}.printer .feed{transform:none}}
-.hcard{position:relative;z-index:1;grid-row:1;grid-column:1;justify-self:end;margin:0 40px 40px 0;background:var(--bg);padding:32px 32px 34px;max-width:484px;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hcard{position:relative;z-index:1;grid-row:1;grid-column:1;justify-self:end;margin:0 40px 40px 0;background:#f4d3e2;padding:26px 26px 28px;width:min(484px,calc(100% - 80px));container-type:inline-size;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hcard .tag{font-family:'Archivo','Geist',sans-serif;font-weight:800;font-size:6.15cqi;line-height:1.2;letter-spacing:-.015em;color:#2f4fbf;margin:0 0 22px;text-transform:uppercase}
+.tag .ln{display:block;white-space:nowrap}
+.tag .ic{display:inline-block;height:.82em;width:auto;vertical-align:-.1em;fill:#ee3f93;stroke:#ee3f93}
+.tag .smile{margin-right:.35em;height:.72em}.tag .smile circle{stroke:none}
+.tag .star{height:.8em;margin-left:.2em;stroke:none}.tag .gem{height:.78em;margin-left:.25em;fill:none}
+.tag .bx{display:inline-block;border:.07em solid #2f4fbf;border-radius:.28em;padding:0 .14em;line-height:1.08}
+.tag .un{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}
+.tag .ol{color:transparent;-webkit-text-stroke:.045em #2f4fbf;paint-order:stroke fill}
+.tag .ci{position:relative;display:inline-block}
+.tag .ci::after{content:'';position:absolute;inset:-.08em -.2em -.1em -.2em;border:.05em solid #ee3f93;border-radius:50%;transform:rotate(-1.2deg)}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
-.hcard h1{font-size:44px;line-height:1.02;font-weight:500;letter-spacing:-.04em;margin-bottom:14px}
-.hcard p{color:#4a453f;margin-bottom:22px;max-width:30em}
 .row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:16px 22px;font-size:14px;font-weight:500;transition:background .2s,transform .2s}
 .btn:hover{background:var(--blue)}
 .btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:var(--sand)}
 .ul{border-bottom:1px solid var(--ink);padding-bottom:1px;font-size:14px}.ul:hover{color:var(--blue);border-color:var(--blue)}
-@media(max-width:760px){.hero{min-height:0;grid-template-columns:1fr;grid-template-rows:340px auto;align-items:stretch}.hero::before{background:#a9d6ee url(hero-bg.webp) 74% center/cover no-repeat}.printer{left:4%;top:14px;bottom:auto;height:314px;padding:0}.hcard{grid-row:2;grid-column:1;margin:-56px 16px 20px;max-width:none;padding:28px 20px 30px}.hcard h1{font-size:36px}}
+@media(max-width:760px){.hero{min-height:0;grid-template-columns:1fr;grid-template-rows:340px auto;align-items:stretch}.hero::before{background:#a9d6ee url(hero-bg.webp) 74% center/cover no-repeat}.printer{left:4%;top:14px;bottom:auto;height:314px;padding:0}.hcard{grid-row:2;grid-column:1;justify-self:stretch;width:auto;margin:-56px 16px 20px;padding:24px 20px 26px}}
 /* generic */
 section{padding-top:84px;padding-bottom:84px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px;flex-wrap:wrap}
@@ -340,8 +348,10 @@ footer{background:#ffd93d;color:var(--ink);padding-top:44px;padding-bottom:30px}
 </g>
 </svg></div>
   <div class="hcard">
-    <h1>Tiny things with a big pocket.</h1>
-    <p>Junk journaling kits, mini trinket cases, sticker sheets and paper scraps, made by hand and posted to you.</p>
+    <h1 class="tag"><span class="ln"><svg class="ic smile" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="1.7"/><circle cx="17" cy="8" r="1.7"/><path d="M4.5 13.5q7.5 8 15 0" fill="none" stroke-width="2.6" stroke-linecap="round"/></svg><span class="bx">TRINKET PACKS</span>, <span class="un">STATIONERY</span></span>
+      <span class="ln">AND <span class="ol">EVERYDAY</span> <span class="ci">KEEPSAKES</span>, <svg class="ic star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5z"/></svg></span>
+      <span class="ln">CURATED AND HAND-PACKED IN</span>
+      <span class="ln">NAARM. <svg class="ic gem" viewBox="0 0 28 24" aria-hidden="true"><path d="M7 2h14l6 7-13 13L1 9z M1 9h26 M10 2l-3 7 7 13 7-13-3-7" fill="none" stroke-width="2" stroke-linejoin="round"/></svg></span></h1>
     <div class="row"><a class="btn" href="#shop">Shop Now</a></div>
   </div>
 </div>
