@@ -92,6 +92,12 @@ header.scrolled .logo:hover img{transform:translateX(-50%) scale(1.05)}
 .tag .ol{color:transparent;-webkit-text-stroke:.045em #2f4fbf;paint-order:stroke fill}
 .tag .ci{position:relative;display:inline-block}
 .tag .ci::after{content:'';position:absolute;inset:-.08em -.2em -.1em -.2em;border:.05em solid #ee3f93;border-radius:50%;transform:rotate(-1.2deg)}
+.hcard .btn{position:relative;font-family:'Archivo','Geist',sans-serif;font-weight:800;font-size:15px;letter-spacing:.03em;text-transform:uppercase;background:#e993c3;color:#1e1a2e;border:2.5px solid #1e1a2e;border-radius:999px;padding:15px 44px;transition:transform .2s,background .2s}
+.hcard .btn:hover{background:#f2a9d2;transform:translateY(-2px)}
+.hcard .btn::before{content:'';position:absolute;left:-12px;top:-14px;width:22px;height:22px;background:#ffd23f;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 2.4s ease-in-out infinite}
+.hcard .btn::after{content:'';position:absolute;right:26px;top:-6px;width:8px;height:8px;background:#ffd23f;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 2.4s ease-in-out -1.2s infinite}
+@keyframes tw{50%{transform:scale(.55) rotate(25deg);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.hcard .btn::before,.hcard .btn::after{animation:none}}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 .row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:16px 22px;font-size:14px;font-weight:500;transition:background .2s,transform .2s}
